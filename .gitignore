@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Debian Live Build output
+/os/.build/
+/os/binary/
+/os/chroot/
+/os/cache/
+/os/*.iso
+/os/*.iso.sha256
+/os/*.hybrid.iso
+/os/*.hybrid.iso.sha256
+/os/config/binary
+/os/config/bootstrap
+/os/config/build
+/os/config/chroot
+/os/config/common
+/os/config/source
+/os/config/package-lists/pulse-profile-selected.list.chroot
+
+# Local build logs and editor files
+*.log
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
