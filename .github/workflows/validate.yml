@@ -12,20 +12,33 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check build script syntax
         run: bash -n scripts/build-iso.sh
+      - name: Check build configuration and installer paths
+        run: |
+          test -s os/config/pulse-build.conf
+          test -s os/config/binary_debian-installer/preseed.cfg
+          test -s os/config/package-lists/pulse-weather.list.chroot
+          ! grep -q -- '--debian-installer-preseedfile' scripts/build-iso.sh
       - name: Check base and optional package manifests
         run: |
           test -s os/config/package-lists/pulse-weather.list.chroot
           test -s os/config/package-lists/pulse-profile-meteorology.list.chroot.disabled
           test -s os/config/package-lists/pulse-profile-developer.list.chroot.disabled
-      - name: Check critical desktop packages
-        run: |
           grep -qx 'lxqt' os/config/package-lists/pulse-weather.list.chroot
           grep -qx 'sddm' os/config/package-lists/pulse-weather.list.chroot
           grep -qx 'network-manager' os/config/package-lists/pulse-weather.list.chroot
           grep -qx 'firefox-esr' os/config/package-lists/pulse-weather.list.chroot
+      - name: Check Pulse desktop integration paths
+        run: |
+          test -s os/config/includes.chroot/etc/xdg/lxqt/lxqt.conf
+          test -s os/config/includes.chroot/usr/share/backgrounds/pulse/pulse-default.svg
+          test -s os/config/includes.chroot/usr/share/applications/pulse-weather-center.desktop
+          test -s os/config/includes.chroot/usr/share/doc/pulse-weather-os/README.html
+          test -s os/config/includes.chroot/usr/share/lxqt/themes/pulse/lxqt-config.qss
+          test -s os/config/includes.chroot/usr/share/lxqt/themes/pulse/lxqt-panel.qss
       - name: Ensure installer preseed does not automate disk partitioning
         run: |
-          test -s os/config/binary_debian-installer/preseed.cfg
           ! grep -Eq 'partman-auto|partman/confirm|passwd/user-password' os/config/binary_debian-installer/preseed.cfg
+      - name: Compile shared Python package
+        run: python3 -m compileall -q packages/wxcore/wxcore
       - name: Run shared data contract tests
         run: PYTHONPATH=packages/wxcore python3 -m unittest discover -s packages/wxcore/tests -v
