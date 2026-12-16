@@ -17,7 +17,7 @@ Debian's full source archive is enormous and continuously maintained. This proje
 1. `os/config/pulse-build.conf`: high-level build settings.
 2. `os/config/package-lists/`: base package list plus optional package profiles.
 3. `os/config/includes.chroot/`: files included in the live filesystem.
-4. `os/config/includes.installer/`: Debian Installer configuration and preseed.
+4. `os/config/binary_debian-installer/preseed.cfg`: conservative Debian Installer defaults. Live Build discovers this file at its standard path.
 5. `scripts/build-iso.sh`: validated build orchestration and checksum generation.
 6. `docs/CUSTOM_APP_SUITE.md`, `docs/APP_ARCHITECTURE.md`, and `packages/wxcore/`: the custom meteorology app scope, shared architecture, and initial shared data code carried forward from the foundation branch.
 
