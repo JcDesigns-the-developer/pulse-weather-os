@@ -27,9 +27,11 @@ jobs:
           grep -qx 'sddm' os/config/package-lists/pulse-weather.list.chroot
           grep -qx 'network-manager' os/config/package-lists/pulse-weather.list.chroot
           grep -qx 'firefox-esr' os/config/package-lists/pulse-weather.list.chroot
+          grep -qx 'xdg-utils' os/config/package-lists/pulse-weather.list.chroot
       - name: Check Pulse desktop integration paths
         run: |
           test -s os/config/includes.chroot/etc/xdg/lxqt/lxqt.conf
+          test -s os/config/includes.chroot/etc/xdg/pcmanfm-qt/lxqt/settings.conf
           test -s os/config/includes.chroot/usr/share/backgrounds/pulse/pulse-default.svg
           test -s os/config/includes.chroot/usr/share/applications/pulse-weather-center.desktop
           test -s os/config/includes.chroot/usr/share/doc/pulse-weather-os/README.html
