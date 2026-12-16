@@ -98,13 +98,24 @@ class DataRecordTests(unittest.TestCase):
         self.assertTrue(result["retrieved_at"].endswith("Z"))
         self.assertEqual(result["data_class"], "observation")
 
-    def test_serialization_does_not_expose_mutable_nested_data(self) -> None:
+    def test_constructor_copies_nested_payload_mappings(self) -> None:
         geometry = {"type": "Point", "coordinates": [-81, 28]}
         attributes = {"details": {"station": "KJAX"}}
         record = self.make_record(
             geometry=geometry,
             crs="EPSG:4326",
             attributes=attributes,
+        )
+        geometry["coordinates"][0] = 0
+        attributes["details"]["station"] = "changed"
+        self.assertEqual(record.geometry["coordinates"][0], -81)
+        self.assertEqual(record.attributes["details"]["station"], "KJAX")
+
+    def test_serialization_does_not_expose_mutable_nested_data(self) -> None:
+        record = self.make_record(
+            geometry={"type": "Point", "coordinates": [-81, 28]},
+            crs="EPSG:4326",
+            attributes={"details": {"station": "KJAX"}},
         )
         result = record.to_dict()
         result["geometry"]["coordinates"][0] = 0
