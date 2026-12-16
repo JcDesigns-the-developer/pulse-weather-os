@@ -101,9 +101,12 @@ class DataRecord:
                 raise ValueError("geometry must be a mapping or None")
             if self.crs is None:
                 raise ValueError("crs is required when geometry is provided")
+            object.__setattr__(self, "geometry", deepcopy(dict(self.geometry)))
 
-        if self.attributes is not None and not isinstance(self.attributes, Mapping):
-            raise ValueError("attributes must be a mapping or None")
+        if self.attributes is not None:
+            if not isinstance(self.attributes, Mapping):
+                raise ValueError("attributes must be a mapping or None")
+            object.__setattr__(self, "attributes", deepcopy(dict(self.attributes)))
 
         if isinstance(self.quality, (str, bytes)):
             raise ValueError("quality must be a sequence of non-empty strings")
