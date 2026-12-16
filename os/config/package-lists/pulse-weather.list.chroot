@@ -17,6 +17,7 @@ pavucontrol
 firefox-esr
 qterminal
 pcmanfm-qt
+xdg-utils
 # Archive and system utilities
 ark
 bzip2
