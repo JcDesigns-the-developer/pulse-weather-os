@@ -26,6 +26,11 @@ source "$CONFIG_FILE"
 : "${PULSE_ISO_VOLUME:?PULSE_ISO_VOLUME must be set in config/pulse-build.conf}"
 : "${PULSE_PACKAGE_PROFILE:=base}"
 
+[[ -s "$OS_DIR/config/package-lists/pulse-weather.list.chroot" ]] ||
+  fail "base package manifest is missing or empty."
+[[ -s "$OS_DIR/config/binary_debian-installer/preseed.cfg" ]] ||
+  fail "installer preseed is missing: $OS_DIR/config/binary_debian-installer/preseed.cfg"
+
 [[ $EUID -eq 0 ]] || fail "run with sudo on a clean Debian 13 build host."
 command -v lb >/dev/null 2>&1 || fail "live-build is missing; install it with: apt install live-build"
 command -v dpkg-query >/dev/null 2>&1 || fail "dpkg-query is unavailable."
@@ -66,13 +71,14 @@ lb config \
   --image-name "$PULSE_IMAGE_NAME" \
   --debian-installer "$PULSE_INSTALLER_MODE" \
   --debian-installer-gui "$PULSE_INSTALLER_GUI" \
-  --debian-installer-preseedfile preseed.cfg \
   --archive-areas "main contrib non-free-firmware" \
   --apt-recommends "$PULSE_INCLUDE_RECOMMENDS" \
   --iso-application "$PULSE_OS_NAME" \
   --iso-publisher "$PULSE_ISO_PUBLISHER" \
   --iso-volume "$PULSE_ISO_VOLUME"
 
+# Live-build automatically reads config/binary_debian-installer/preseed.cfg.
+# Do not override this with a basename that points to a nonexistent file.
 lb build
 
 OUTPUT="$OS_DIR/$PULSE_IMAGE_NAME-$PULSE_ARCH.hybrid.iso"
